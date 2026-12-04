@@ -27,15 +27,24 @@
 
 ## Stage 5 — 密钥自查闸门
 - 自查脚本：secret_audit.py（只读）
-- 扫描文件：notes.md、README.md（共 2 个）
+- 扫描文件：notes.md、README.md、op-log.md（共 3 个）
 - 敏感串命中：无
 - 敏感文件名：无
-- git 历史 tracked 文件：README.md、notes.md，无敏感文件残留
+- git 历史 4 个提交全部 blob 扫描：无敏感串
+- 高熵字符串（≥28 位类 token 串）：无命中
 - 自查结论：PASS
-- 独立复核：delegate_task 子代理（结果见下）
+- 独立复核（子代理，70.49s / 9 次 API）：PASS（可安全 push），history_clean=true
 
-## Stage 6 — 推送（待复核通过后执行）
+## Stage 6 — 推送
+- 根因修复：gh auth setup-git 静默失败 → 手动设 git credential.helper = "!gh auth git-credential"
+- git push -u origin main 成功：c12483e..e5f6e1d main -> main
+- 本地领先 2 个 commit（bd0efe4 本地实操 + e5f6e1d 操作日志）已全部上云
 
-## Stage 7 — 拉取闭环（待执行）
+## Stage 7 — 拉取闭环
+- git pull origin main：Already up to date
+- 本地 HEAD = 远端 HEAD = e5f6e1df4d77ba1537d55f9e53eeaf202fa8bc6f ✓
 
 ## Stage 8 — 归档
+- secret-audit.md：独立密钥自查归档
+- README-playbook.md：全流程复盘
+- op-log.md：本文件，操作日志
